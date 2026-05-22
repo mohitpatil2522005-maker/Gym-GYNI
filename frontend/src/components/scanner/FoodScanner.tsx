@@ -6,7 +6,11 @@ import { ScanResults } from "./ScanResults";
 
 type ScannerStep = "idle" | "camera" | "preview" | "scanning" | "results";
 
-export function FoodScanner() {
+interface FoodScannerProps {
+  onScanSuccess?: (result: FoodScanResult) => void;
+}
+
+export function FoodScanner({ onScanSuccess }: FoodScannerProps = {}) {
   const { token } = useAuth();
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -141,6 +145,9 @@ export function FoodScanner() {
       const { scan, message } = await api.scanFood(token, dataUrl);
       setScanResult(scan);
       setScanMessage(message);
+      if (onScanSuccess) {
+        onScanSuccess(scan);
+      }
       setStep("results");
     } catch (err) {
       setStep("preview");
