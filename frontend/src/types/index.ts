@@ -18,6 +18,8 @@ export interface HealthProfile {
   gender?: string;
   fitnessGoals?: FitnessGoal;
   medicalConditions: MedicalCondition[];
+  startWeight?: number;
+  goalWeight?: number;
 }
 
 export interface User {
@@ -25,6 +27,8 @@ export interface User {
   name: string;
   email: string;
   healthProfile: HealthProfile;
+  streakCount?: number;
+  lastLogDate?: string;
   createdAt?: string;
   updatedAt?: string;
 }

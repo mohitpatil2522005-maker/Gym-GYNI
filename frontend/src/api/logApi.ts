@@ -11,11 +11,36 @@ export const logFood = async (data: {
   source: string;
   imageUrl?: string;
 }) => {
-  const res = await api.post("/logs", data);
-  return res.data;
+  return api.post("/logs", data);
 };
 
-export const getDailyLogs = async () => {
-  const res = await api.get("/logs/daily");
-  return res.data;
+export const createManualFood = async (data: {
+  foodName: string;
+  calories: number;
+  protein: number;
+  carbs: number;
+  fat: number;
+  fiber?: number;
+  sugar?: number;
+  quantity: number;
+  unit: string;
+  healthScore: number;
+  ingredients?: Array<{
+    name: string;
+    quantity: number;
+    unit: string;
+    calories: number;
+    protein: number;
+    carbs: number;
+    fat: number;
+    fiber: number;
+    sugar: number;
+  }>;
+}) => {
+  return api.post("/logs", { ...data, source: "manual" });
+};
+
+export const getDailyLogs = async (date?: string) => {
+  const query = date ? `?date=${date}` : "";
+  return api.get(`/logs/daily${query}`);
 };

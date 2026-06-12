@@ -5,6 +5,7 @@ import { CalorieChart } from "../components/dashboard/CalorieChart";
 import { MacroProgress } from "../components/dashboard/MacroProgress";
 import { useAuth } from "../context/AuthContext";
 import { getDailyLogs, logFood } from "../api/logApi";
+import { CustomFoodPage } from "./CustomFoodPage";
 
 interface LogEntry {
   _id: string;
@@ -15,6 +16,7 @@ interface LogEntry {
   fat: number;
   healthScore: number;
   date: string;
+  imageUrl?: string;
 }
 
 export function DashboardPage() {
@@ -24,13 +26,30 @@ export function DashboardPage() {
   const [logs, setLogs] = useState<LogEntry[]>([]);
   const [showBarcodeScanner, setShowBarcodeScanner] = useState(false);
   const [loadingLogs, setLoadingLogs] = useState(true);
+  const [showCustomFood, setShowCustomFood] = useState(false);
+  const [selectedDate, setSelectedDate] = useState<Date>(new Date());
+  const [showFabMenu, setShowFabMenu] = useState(false);
+  const [showAiScanner, setShowAiScanner] = useState(false);
+
+  const getWeekDates = (date: Date) => {
+    const d = new Date(date);
+    const day = d.getDay();
+    const diff = d.getDate() - day; // Sunday is 0
+    return Array.from({ length: 7 }, (_, i) => {
+      const newD = new Date(d);
+      newD.setDate(diff + i);
+      return newD;
+    });
+  };
+  const weekDates = getWeekDates(new Date());
 
   const fetchLogs = async () => {
     setLoadingLogs(true);
     try {
-      const data = await getDailyLogs();
-      if (data.success) {
-        setLogs(data.logs);
+      const dateString = selectedDate.toISOString().split("T")[0];
+      const result = await getDailyLogs(dateString);
+      if ((result as { success: boolean }).success) {
+        setLogs((result as { logs: LogEntry[] }).logs);
       }
     } catch (err) {
       console.error("Failed to load daily logs", err);
@@ -41,7 +60,7 @@ export function DashboardPage() {
 
   useEffect(() => {
     fetchLogs();
-  }, []);
+  }, [selectedDate]);
 
   const handleBarcodeSuccess = async (data: any) => {
     setShowBarcodeScanner(false);
@@ -72,13 +91,40 @@ export function DashboardPage() {
 
   return (
     <div className="space-y-6 pb-20">
-      {/* Header */}
-      <section className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-gray-900">
-            Hello, {user?.name?.split(" ")[0]}
-          </h1>
-          <p className="text-sm text-gray-500 mt-1">Track your daily nutrition</p>
+      {/* Header & Date Strip */}
+      <section className="flex flex-col space-y-4">
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight text-gray-900">
+              Hello, {user?.name?.split(" ")[0]}
+            </h1>
+            <p className="text-sm text-gray-500 mt-1">Track your daily nutrition</p>
+          </div>
+          <div className="flex items-center gap-2 bg-orange-50 px-3 py-1.5 rounded-full shadow-sm border border-orange-100">
+            <span className="text-lg">🔥</span>
+            <span className="font-bold text-orange-600">{user?.streakCount || 0}</span>
+          </div>
+        </div>
+        
+        <div className="flex justify-between items-center py-2">
+          {weekDates.map((date, idx) => {
+            const isSelected = date.getDate() === selectedDate.getDate() && date.getMonth() === selectedDate.getMonth();
+            const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+            return (
+              <button 
+                key={idx}
+                onClick={() => setSelectedDate(date)}
+                className={`flex flex-col items-center justify-center w-12 h-16 rounded-2xl transition ${
+                  isSelected ? "bg-gray-900 text-white shadow-md" : "text-gray-500 hover:bg-gray-100"
+                }`}
+              >
+                <span className="text-xs font-medium mb-1">{days[date.getDay()]}</span>
+                <span className={`text-lg font-bold ${isSelected ? "text-white" : "text-gray-900"}`}>
+                  {String(date.getDate()).padStart(2, '0')}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </section>
 
@@ -94,40 +140,7 @@ export function DashboardPage() {
         </div>
       </section>
 
-      {/* Scanners */}
-      <section className="grid grid-cols-2 gap-4">
-        <div className="card text-center py-6 cursor-pointer hover:bg-gray-50 transition" onClick={() => document.getElementById("ai-scanner-btn")?.click()}>
-          <div className="mx-auto w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-3">
-             <span className="text-xl">📸</span>
-          </div>
-          <h3 className="font-medium">AI Photo Scan</h3>
-          <p className="text-xs text-gray-500 mt-1">Snap your plate</p>
-          <div className="hidden">
-             {/* Hidden instance just to trigger AI scanner if needed, or we keep original UI below */}
-          </div>
-        </div>
 
-        <div className="card text-center py-6 cursor-pointer hover:bg-gray-50 transition" onClick={() => setShowBarcodeScanner(true)}>
-          <div className="mx-auto w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mb-3">
-             <span className="text-xl">🔍</span>
-          </div>
-          <h3 className="font-medium">Barcode Scan</h3>
-          <p className="text-xs text-gray-500 mt-1">Scan package</p>
-        </div>
-      </section>
-
-      {/* Hidden original AI scanner component, exposed via buttons if needed, or we just render it here normally */}
-      <section className="card hidden" id="ai-scanner-section">
-        <FoodScanner />
-      </section>
-      
-      {/* Real rendering of AI scanner so it's usable */}
-      <section className="card">
-        <h2 className="mb-4 text-lg font-semibold text-gray-800">AI Food Scanner</h2>
-        <FoodScanner onScanSuccess={(data) => {
-          logFood({ ...data, source: 'ai' }).then(() => fetchLogs());
-        }} />
-      </section>
 
       {/* Recent History */}
       <section className="bg-white p-6 rounded-3xl shadow-sm border border-gray-100">
@@ -147,11 +160,15 @@ export function DashboardPage() {
             {logs.map((log) => (
               <div key={log._id} className="flex items-center justify-between p-3 rounded-xl bg-gray-50 hover:bg-gray-100 transition">
                 <div className="flex items-center gap-4">
-                  <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-white ${
-                    log.healthScore >= 8 ? 'bg-green-500' : log.healthScore >= 5 ? 'bg-yellow-500' : 'bg-red-500'
-                  }`}>
-                    {log.healthScore}
-                  </div>
+                  {log.imageUrl ? (
+                    <img src={log.imageUrl} alt={log.foodName} className="w-12 h-12 rounded-full object-cover shadow-sm border border-gray-100" />
+                  ) : (
+                    <div className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-white shadow-sm ${
+                      log.healthScore >= 8 ? 'bg-green-500' : log.healthScore >= 5 ? 'bg-yellow-500' : 'bg-red-500'
+                    }`}>
+                      {log.healthScore}
+                    </div>
+                  )}
                   <div>
                     <h4 className="font-medium text-gray-900 capitalize">{log.foodName}</h4>
                     <p className="text-xs text-gray-500">{log.protein}g P • {log.carbs}g C • {log.fat}g F</p>
@@ -173,6 +190,65 @@ export function DashboardPage() {
           onScanSuccess={handleBarcodeSuccess}
         />
       )}
+
+      {showCustomFood && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-3xl shadow-sm border border-gray-100 max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6">
+            <CustomFoodPage onCreated={() => {
+              setShowCustomFood(false);
+              fetchLogs();
+            }} />
+            <button
+              type="button"
+              onClick={() => setShowCustomFood(false)}
+              className="mt-4 w-full rounded-xl border border-gray-300 py-2 text-sm text-gray-700 hover:bg-gray-50"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
+
+      {showAiScanner && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-3xl shadow-sm border border-gray-100 max-w-md w-full max-h-[90vh] overflow-y-auto p-6">
+            <h2 className="mb-4 text-lg font-semibold text-gray-800">AI Food Scanner</h2>
+            <FoodScanner onScanSuccess={(data) => {
+              logFood({ ...data, source: 'ai' }).then(() => {
+                fetchLogs();
+                setShowAiScanner(false);
+              });
+            }} />
+            <button onClick={() => setShowAiScanner(false)} className="mt-4 w-full rounded-xl border border-gray-300 py-2 text-sm text-gray-700 hover:bg-gray-50">Close</button>
+          </div>
+        </div>
+      )}
+
+      {/* FAB */}
+      <div className="fixed bottom-24 right-6 flex flex-col items-end z-40">
+        {showFabMenu && (
+          <div className="flex flex-col items-end gap-3 mb-4">
+            <button onClick={() => { setShowAiScanner(true); setShowFabMenu(false); }} className="flex items-center gap-3 bg-white px-4 py-2 rounded-full shadow-lg border border-gray-100 hover:bg-gray-50 transition">
+              <span className="text-sm font-medium text-gray-700">AI Scan</span>
+              <div className="w-10 h-10 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-lg shadow-sm">📸</div>
+            </button>
+            <button onClick={() => { setShowBarcodeScanner(true); setShowFabMenu(false); }} className="flex items-center gap-3 bg-white px-4 py-2 rounded-full shadow-lg border border-gray-100 hover:bg-gray-50 transition">
+              <span className="text-sm font-medium text-gray-700">Barcode</span>
+              <div className="w-10 h-10 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-lg shadow-sm">🔍</div>
+            </button>
+            <button onClick={() => { setShowCustomFood(true); setShowFabMenu(false); }} className="flex items-center gap-3 bg-white px-4 py-2 rounded-full shadow-lg border border-gray-100 hover:bg-gray-50 transition">
+              <span className="text-sm font-medium text-gray-700">Custom</span>
+              <div className="w-10 h-10 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center text-lg shadow-sm">🍎</div>
+            </button>
+          </div>
+        )}
+        <button 
+          onClick={() => setShowFabMenu(!showFabMenu)}
+          className="w-14 h-14 bg-gray-900 text-white rounded-full flex items-center justify-center shadow-xl hover:bg-gray-800 transition text-2xl"
+        >
+          {showFabMenu ? "×" : "+"}
+        </button>
+      </div>
     </div>
   );
 }

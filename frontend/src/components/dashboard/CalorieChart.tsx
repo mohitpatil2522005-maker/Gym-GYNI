@@ -1,51 +1,30 @@
-import React from "react";
+
 
 export function CalorieChart({ caloriesConsumed, goal }: { caloriesConsumed: number, goal: number }) {
-  const radius = 60;
-  const circumference = radius * Math.PI; // Semi-circle circumference
+  const radius = 40;
+  const circumference = 2 * Math.PI * radius;
   const percent = Math.min(caloriesConsumed / goal, 1);
   const strokeDashoffset = circumference - percent * circumference;
+  const left = Math.max(0, goal - caloriesConsumed);
 
   return (
-    <div className="flex flex-col items-center justify-center py-4">
-      <div className="relative w-48 h-24 overflow-hidden">
-        <svg
-          className="w-full h-full transform"
-          viewBox="0 0 140 70"
-        >
-          {/* Background track */}
-          <path
-            d="M 10 70 A 60 60 0 0 1 130 70"
-            fill="none"
-            stroke="#e5e7eb"
-            strokeWidth="12"
-            strokeLinecap="round"
-          />
-          {/* Progress track */}
-          <path
-            d="M 10 70 A 60 60 0 0 1 130 70"
-            fill="none"
-            stroke="#3b82f6"
-            strokeWidth="12"
-            strokeLinecap="round"
+    <div className="flex items-center justify-between py-2 mb-4">
+      <div className="flex flex-col">
+        <span className="text-4xl font-extrabold text-gray-900 tracking-tight">{left}</span>
+        <span className="text-sm text-gray-500 font-medium mt-1">Calories left</span>
+      </div>
+      <div className="relative w-24 h-24">
+        <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#f3f4f6" strokeWidth="8" />
+          <circle 
+            cx="50" cy="50" r="40" fill="none" stroke="#111827" strokeWidth="8" strokeLinecap="round"
             strokeDasharray={circumference}
             strokeDashoffset={strokeDashoffset}
             className="transition-all duration-1000 ease-out"
           />
         </svg>
-        <div className="absolute inset-x-0 bottom-0 text-center pb-2">
-          <p className="text-3xl font-bold text-gray-900">{Math.max(0, goal - caloriesConsumed)}</p>
-          <p className="text-xs text-gray-500 uppercase tracking-wide">Kcal Left</p>
-        </div>
-      </div>
-      <div className="flex w-full justify-between px-8 text-sm text-gray-600 mt-2">
-        <div className="text-center">
-          <p className="font-semibold">{caloriesConsumed}</p>
-          <p className="text-xs">Eaten</p>
-        </div>
-        <div className="text-center">
-          <p className="font-semibold">{goal}</p>
-          <p className="text-xs">Goal</p>
+        <div className="absolute inset-0 flex items-center justify-center">
+          <span className="text-xl">🔥</span>
         </div>
       </div>
     </div>

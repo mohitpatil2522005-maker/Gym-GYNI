@@ -105,6 +105,15 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ image: imageDataUrl }),
     }, token),
+
+  get: <T>(path: string, token?: string | null) =>
+    request<T>(path, {}, token),
+
+  post: <T>(path: string, payload: unknown, token?: string | null) =>
+    request<T>(path, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }, token),
 };
 
 export { ApiClientError };

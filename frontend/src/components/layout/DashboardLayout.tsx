@@ -1,5 +1,6 @@
 import { Link, Outlet, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
+import { BottomNav } from "./BottomNav";
 
 export function DashboardLayout() {
   const { user, logout } = useAuth();
@@ -32,9 +33,12 @@ export function DashboardLayout() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+      <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 pb-24">
         <Outlet />
       </main>
+
+      <BottomNav />
     </div>
   );
 }
+

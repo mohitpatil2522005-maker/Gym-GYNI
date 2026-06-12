@@ -5,6 +5,9 @@ import { AuthProvider } from "./context/AuthContext";
 import { DashboardPage } from "./pages/DashboardPage";
 import { LoginPage } from "./pages/LoginPage";
 import { SignupWizard } from "./pages/SignupWizard";
+import { CustomFoodPage } from "./pages/CustomFoodPage";
+import { ProgressPage } from "./pages/ProgressPage";
+import { GroupsPage } from "./pages/GroupsPage";
 
 function AppRoutes() {
   return (
@@ -16,6 +19,10 @@ function AppRoutes() {
       <Route element={<ProtectedRoute />}>
         <Route element={<DashboardLayout />}>
           <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/custom-food" element={<CustomFoodPage />} />
+          <Route path="/progress" element={<ProgressPage />} />
+          <Route path="/groups" element={<GroupsPage />} />
+          <Route path="/profile" element={<div className="text-center py-12 text-gray-500">Profile page coming soon</div>} />
         </Route>
       </Route>
 
@@ -33,3 +40,4 @@ export default function App() {
     </BrowserRouter>
   );
 }
+

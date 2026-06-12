@@ -20,6 +20,8 @@ export interface IHealthProfile {
   gender?: string;
   fitnessGoals?: FitnessGoal;
   medicalConditions: MedicalCondition[];
+  startWeight?: number;
+  goalWeight?: number;
 }
 
 export interface IUser extends Document {
@@ -27,6 +29,8 @@ export interface IUser extends Document {
   email: string;
   password: string;
   healthProfile: IHealthProfile;
+  streakCount: number;
+  lastLogDate?: Date;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -44,6 +48,8 @@ const healthProfileSchema = new Schema<IHealthProfile>(
       enum: MEDICAL_CONDITIONS,
       default: [],
     },
+    startWeight: { type: Number },
+    goalWeight: { type: Number },
   },
   { _id: false }
 );
@@ -73,6 +79,13 @@ const userSchema = new Schema<IUser>(
     healthProfile: {
       type: healthProfileSchema,
       default: () => ({ medicalConditions: [] }),
+    },
+    streakCount: {
+      type: Number,
+      default: 0,
+    },
+    lastLogDate: {
+      type: Date,
     },
   },
   { timestamps: true }

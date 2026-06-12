@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from "react";
-import { Html5QrcodeScanner, Html5QrcodeSupportedFormats } from "html5-qrcode";
+import { Html5QrcodeScanner } from "html5-qrcode";
+import { useEffect, useRef, useState } from "react";
 
 interface ProductData {
   product_name?: string;
@@ -104,7 +104,7 @@ export function BarcodeScanner({ onScanSuccess, onClose }: BarcodeScannerProps) 
     }
   };
 
-  const handleError = (err: any) => {
+  const handleError = (_err: any) => {
     // Ignore frequent scan errors when no barcode is in sight
   };
 
