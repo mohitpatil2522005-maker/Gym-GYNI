@@ -86,25 +86,25 @@ export function ProgressPage() {
 
       {/* Gamification */}
       <section className="grid grid-cols-2 gap-4">
-        <div className="bg-white rounded-3xl p-5 border border-gray-100 shadow-sm flex flex-col items-center">
-          <span className="text-3xl mb-1">🔥</span>
-          <span className="text-2xl font-bold text-gray-900">{user?.streakCount || 0}</span>
-          <span className="text-xs text-gray-500 font-medium">Day streak</span>
+        <div className="card flex flex-col items-center justify-center p-6 bg-gradient-to-br from-orange-50 to-orange-100/50 border-orange-100/50">
+          <span className="text-4xl mb-2 drop-shadow-sm">🔥</span>
+          <span className="text-3xl font-black text-orange-900">{user?.streakCount || 0}</span>
+          <span className="text-xs text-orange-700/80 font-bold uppercase tracking-wider mt-1">Day streak</span>
         </div>
-        <div className="bg-white rounded-3xl p-5 border border-gray-100 shadow-sm flex flex-col items-center">
-          <span className="text-3xl mb-1">🎖️</span>
-          <span className="text-2xl font-bold text-gray-900">0</span>
-          <span className="text-xs text-gray-500 font-medium">Badges earned</span>
+        <div className="card flex flex-col items-center justify-center p-6 bg-gradient-to-br from-blue-50 to-blue-100/50 border-blue-100/50">
+          <span className="text-4xl mb-2 drop-shadow-sm">🎖️</span>
+          <span className="text-3xl font-black text-blue-900">0</span>
+          <span className="text-xs text-blue-700/80 font-bold uppercase tracking-wider mt-1">Badges</span>
         </div>
       </section>
 
       {/* Weight Progress */}
-      <section className="bg-white rounded-3xl p-6 border border-gray-100 shadow-sm">
+      <section className="card">
         <div className="flex justify-between items-center mb-6">
-          <h2 className="text-lg font-semibold text-gray-900">Weight Progress</h2>
+          <h2 className="text-xl font-black tracking-tight text-ink">Weight Progress</h2>
           <button 
             onClick={() => setShowAddWeight(true)}
-            className="text-sm font-medium text-blue-600 bg-blue-50 px-3 py-1 rounded-full"
+            className="text-xs font-bold text-primary bg-primary-light px-4 py-2 rounded-full hover:bg-primary/20 transition-colors"
           >
             + Add Log
           </button>
@@ -141,8 +141,8 @@ export function ProgressPage() {
       </section>
 
       {/* Analytics (Calories) */}
-      <section className="bg-white rounded-3xl p-6 border border-gray-100 shadow-sm">
-         <h2 className="text-lg font-semibold text-gray-900 mb-6">Daily Calories (Last 7 Days)</h2>
+      <section className="card">
+         <h2 className="text-xl font-black tracking-tight text-ink mb-6">Daily Calories</h2>
          <div className="flex h-40 items-end justify-between gap-2">
             {Object.keys(weeklyStats).map((dateStr) => {
               const cals = weeklyStats[dateStr].calories;
@@ -163,15 +163,15 @@ export function ProgressPage() {
       </section>
 
       {/* Progress Photos */}
-      <section className="bg-white rounded-3xl p-6 border border-gray-100 shadow-sm">
-        <h2 className="text-lg font-semibold text-gray-900 mb-4">Progress Photos</h2>
-        <div className="flex overflow-x-auto gap-4 pb-2">
+      <section className="card">
+        <h2 className="text-xl font-black tracking-tight text-ink mb-6">Progress Photos</h2>
+        <div className="flex overflow-x-auto gap-4 pb-2 snap-x">
           <div 
             onClick={() => { setShowAddWeight(true); setTimeout(() => fileInputRef.current?.click(), 100); }}
-            className="flex-shrink-0 w-32 h-40 bg-gray-50 border-2 border-dashed border-gray-200 rounded-2xl flex flex-col items-center justify-center cursor-pointer hover:bg-gray-100 transition"
+            className="snap-start flex-shrink-0 w-32 h-40 bg-surface border-2 border-dashed border-surface-border rounded-[1.5rem] flex flex-col items-center justify-center cursor-pointer hover:bg-surface-muted transition-colors"
           >
-            <span className="text-2xl mb-1">📸</span>
-            <span className="text-xs font-medium text-gray-500">Upload</span>
+            <span className="text-2xl mb-2">📸</span>
+            <span className="text-xs font-bold text-ink-muted uppercase tracking-wider">Upload</span>
           </div>
           {weightLogs.filter(l => l.photoUrl).map(log => (
             <div key={log._id} className="flex-shrink-0 w-32 h-40 rounded-2xl overflow-hidden relative shadow-sm border border-gray-100">

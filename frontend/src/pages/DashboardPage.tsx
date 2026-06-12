@@ -129,23 +129,23 @@ export function DashboardPage() {
       </section>
 
       {/* Calorie Tracking Card */}
-      <section className="bg-white p-6 rounded-3xl shadow-sm border border-gray-100">
-        <h2 className="text-lg font-semibold text-gray-800 mb-2">Daily Summary</h2>
+      <section className="card">
+        <h2 className="text-xl font-black tracking-tight text-ink mb-4">Daily Summary</h2>
         <CalorieChart caloriesConsumed={totals.calories} goal={calorieGoal} />
         
         <div className="grid grid-cols-3 gap-4 mt-6">
-          <MacroProgress label="Protein" value={totals.protein} goal={proteinGoal} colorClass="bg-blue-500" />
+          <MacroProgress label="Protein" value={totals.protein} goal={proteinGoal} colorClass="bg-primary" />
           <MacroProgress label="Carbs" value={totals.carbs} goal={carbsGoal} colorClass="bg-purple-500" />
-          <MacroProgress label="Fats" value={totals.fat} goal={fatGoal} colorClass="bg-yellow-400" />
+          <MacroProgress label="Fats" value={totals.fat} goal={fatGoal} colorClass="bg-orange-400" />
         </div>
       </section>
 
 
 
       {/* Recent History */}
-      <section className="bg-white p-6 rounded-3xl shadow-sm border border-gray-100">
-        <div className="flex justify-between items-center mb-4">
-          <h2 className="text-lg font-semibold text-gray-800">Today's Meals</h2>
+      <section className="card mb-24">
+        <div className="flex justify-between items-center mb-6">
+          <h2 className="text-xl font-black tracking-tight text-ink">Today's Meals</h2>
         </div>
         
         {loadingLogs ? (

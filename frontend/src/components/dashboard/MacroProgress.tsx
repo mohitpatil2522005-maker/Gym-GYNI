@@ -5,14 +5,14 @@ export function MacroProgress({ label, value, goal, colorClass }: { label: strin
   const left = Math.max(0, goal - value);
 
   return (
-    <div className="flex flex-col border border-gray-100 rounded-3xl p-5 bg-white shadow-sm flex-1">
+    <div className="flex flex-col bg-surface border border-surface-border rounded-3xl p-5 shadow-[inset_0_2px_10px_rgba(0,0,0,0.02)] flex-1 hover:border-primary/20 transition-colors">
       <div className="flex flex-col mb-4">
-        <span className="text-xl font-bold text-gray-900">{left}g</span>
-        <span className="text-xs text-gray-500 font-medium mt-0.5">{label} left</span>
+        <span className="text-xl font-black text-ink">{left}g</span>
+        <span className="text-[10px] text-ink-muted font-bold uppercase tracking-widest mt-1">{label} left</span>
       </div>
-      <div className="h-1.5 w-full bg-gray-100 rounded-full overflow-hidden mt-auto">
+      <div className="h-2 w-full bg-surface-border/50 rounded-full overflow-hidden mt-auto shadow-inner">
         <div
-          className={`h-full ${colorClass} transition-all duration-500`}
+          className={`h-full ${colorClass} transition-all duration-700 ease-out`}
           style={{ width: `${percent}%` }}
         ></div>
       </div>

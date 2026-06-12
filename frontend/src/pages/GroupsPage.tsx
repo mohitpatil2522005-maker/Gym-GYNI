@@ -50,10 +50,10 @@ export function GroupsPage() {
     <div className="space-y-6 pb-24 pt-4">
       <header className="flex justify-between items-center mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Groups</h1>
-          <p className="text-sm text-gray-500 mt-1">Discover community groups</p>
+          <h1 className="text-2xl font-black text-ink tracking-tight">Groups</h1>
+          <p className="text-sm font-medium text-ink-muted mt-1">Discover community groups</p>
         </div>
-        <button className="bg-gray-100 text-gray-700 px-4 py-2 rounded-full font-medium text-sm hover:bg-gray-200 transition">
+        <button className="bg-surface-border/50 text-ink px-4 py-2 rounded-full font-bold text-xs hover:bg-surface-border transition-colors">
           + Private Group
         </button>
       </header>
@@ -62,24 +62,24 @@ export function GroupsPage() {
         {groups.map((group) => {
           const isMember = user && group.members.includes(user.id);
           return (
-            <div key={group._id} className="bg-white rounded-3xl p-5 border border-gray-100 shadow-sm flex items-center justify-between">
+            <div key={group._id} className="card flex items-center justify-between hover:border-primary/30 transition-colors">
               <div>
-                <span className="text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-1 rounded-md uppercase tracking-wider">{group.category}</span>
-                <h3 className="font-bold text-gray-900 mt-2">{group.name}</h3>
-                <p className="text-sm text-gray-500 mt-1">{group.description}</p>
-                <div className="flex items-center gap-2 mt-3">
-                  <span className="text-xs text-gray-400 font-medium">{group.members.length} members</span>
+                <span className="text-[10px] font-black text-primary bg-primary-light px-2.5 py-1 rounded-md uppercase tracking-widest">{group.category}</span>
+                <h3 className="text-lg font-black text-ink mt-3">{group.name}</h3>
+                <p className="text-sm font-medium text-ink-muted mt-1">{group.description}</p>
+                <div className="flex items-center gap-2 mt-4">
+                  <span className="text-xs text-ink-muted font-bold">{group.members.length} members</span>
                 </div>
               </div>
               <div>
                 {isMember ? (
-                  <button disabled className="bg-gray-100 text-gray-400 px-4 py-2 rounded-full font-medium text-sm">
+                  <button disabled className="bg-surface-border/50 text-ink-muted px-5 py-2 rounded-full font-bold text-sm">
                     Joined
                   </button>
                 ) : (
                   <button 
                     onClick={() => handleJoin(group._id)}
-                    className="bg-blue-600 text-white px-4 py-2 rounded-full font-medium text-sm hover:bg-blue-700 transition shadow-sm"
+                    className="bg-primary text-white px-5 py-2 rounded-full font-bold text-sm hover:bg-primary-hover transition-colors shadow-sm"
                   >
                     + Join
                   </button>
