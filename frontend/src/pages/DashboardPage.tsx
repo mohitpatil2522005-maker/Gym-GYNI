@@ -20,7 +20,7 @@ interface LogEntry {
 }
 
 export function DashboardPage() {
-  const { user } = useAuth();
+  const { user, tdeeGoals } = useAuth();
   const profile = user?.healthProfile;
 
   const [logs, setLogs] = useState<LogEntry[]>([]);
@@ -83,11 +83,11 @@ export function DashboardPage() {
     { calories: 0, protein: 0, carbs: 0, fat: 0 }
   );
 
-  // Simple goal estimations (could be dynamic based on profile)
-  const calorieGoal = profile?.fitnessGoals === "Weight Loss" ? 1800 : profile?.fitnessGoals === "Muscle Gain" ? 2800 : 2200;
-  const proteinGoal = profile?.fitnessGoals === "Muscle Gain" ? 180 : 120;
-  const carbsGoal = 250;
-  const fatGoal = 70;
+  // Use TDEE-computed goals from the API, falling back to estimates if profile is incomplete
+  const calorieGoal = tdeeGoals?.calories ?? (profile?.fitnessGoals === "Weight Loss" ? 1800 : profile?.fitnessGoals === "Muscle Gain" ? 2800 : 2200);
+  const proteinGoal = tdeeGoals?.protein ?? (profile?.fitnessGoals === "Muscle Gain" ? 180 : 120);
+  const carbsGoal = tdeeGoals?.carbs ?? 250;
+  const fatGoal = tdeeGoals?.fat ?? 70;
 
   return (
     <div className="space-y-6 pb-20">

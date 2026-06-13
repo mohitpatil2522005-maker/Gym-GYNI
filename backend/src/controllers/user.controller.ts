@@ -7,6 +7,7 @@ import {
 import { getUserRepository } from "../services/userRepository";
 import { AppError } from "../utils/AppError";
 import { asyncHandler } from "../utils/asyncHandler";
+import { computeTdeeGoals } from "../utils/tdee";
 
 export const getProfile = asyncHandler(async (req: Request, res: Response) => {
   const user = await getUserRepository().findById(req.userId!);
@@ -15,16 +16,22 @@ export const getProfile = asyncHandler(async (req: Request, res: Response) => {
     throw new AppError("User not found", 404);
   }
 
+  const tdeeGoals = user.healthProfile
+    ? computeTdeeGoals(user.healthProfile)
+    : null;
+
   res.json({
     success: true,
     user,
+    tdeeGoals,
   });
 });
 
 export const updateProfile = asyncHandler(
   async (req: Request, res: Response) => {
-    const { name, healthProfile } = req.body as {
+    const { name, healthProfile, profilePicture } = req.body as {
       name?: string;
+      profilePicture?: string;
       healthProfile?: Partial<IHealthProfile>;
     };
 
@@ -58,6 +65,7 @@ export const updateProfile = asyncHandler(
     try {
       const user = await getUserRepository().updateProfile(req.userId!, {
         name: name?.trim(),
+        profilePicture,
         healthProfile,
       });
 

@@ -5,12 +5,29 @@ import { StepIndicator } from "../components/ui/StepIndicator";
 import { useAuth } from "../context/AuthContext";
 import {
   FITNESS_GOALS,
+  ACTIVITY_LEVELS,
   MEDICAL_CONDITIONS,
   type FitnessGoal,
   type MedicalCondition,
+  type ActivityLevel,
 } from "../types";
 
-const STEP_LABELS = ["Account", "Goals", "Health"];
+const STEP_LABELS = ["Account", "Body", "Goals", "Health"];
+
+/* ── Eye icons for password toggle ── */
+const EyeIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+    <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+  </svg>
+);
+const EyeSlashIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-5 0-9.27-3.11-11-7.5a11.72 11.72 0 013.168-4.477M6.343 6.343A9.97 9.97 0 0112 5c5 0 9.27 3.11 11 7.5a11.72 11.72 0 01-4.168 4.477M6.343 6.343L3 3m3.343 3.343l2.829 2.829m4.243 4.243l2.829 2.829M6.343 6.343l11.314 11.314M14.121 14.121A3 3 0 009.879 9.879" />
+  </svg>
+);
+
+const TOTAL_STEPS = 4;
 
 export function SignupWizard() {
   const { signup, error, clearError, isAuthenticated } = useAuth();
@@ -19,15 +36,25 @@ export function SignupWizard() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [localError, setLocalError] = useState<string | null>(null);
 
+  /* Step 1 — Account */
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
 
+  /* Step 2 — Body & Activity */
+  const [height, setHeight] = useState("");
+  const [weight, setWeight] = useState("");
+  const [activityLevel, setActivityLevel] = useState<ActivityLevel | "">("");
+
+  /* Step 3 — Goals */
   const [age, setAge] = useState("");
   const [gender, setGender] = useState("");
   const [fitnessGoal, setFitnessGoal] = useState<FitnessGoal | "">("");
 
+  /* Step 4 — Health */
   const [conditions, setConditions] = useState<MedicalCondition[]>([]);
   const [noConditions, setNoConditions] = useState(false);
 
@@ -74,6 +101,23 @@ export function SignupWizard() {
     }
 
     if (step === 2) {
+      const h = parseFloat(height);
+      const w = parseFloat(weight);
+      if (!height || isNaN(h) || h < 50 || h > 300) {
+        setLocalError("Please enter a valid height (50–300 cm).");
+        return false;
+      }
+      if (!weight || isNaN(w) || w < 20 || w > 500) {
+        setLocalError("Please enter a valid weight (20–500 kg).");
+        return false;
+      }
+      if (!activityLevel) {
+        setLocalError("Please select your activity level.");
+        return false;
+      }
+    }
+
+    if (step === 3) {
       const ageNum = parseInt(age, 10);
       if (!age || isNaN(ageNum) || ageNum < 13 || ageNum > 120) {
         setLocalError("Please enter a valid age (13–120).");
@@ -89,7 +133,7 @@ export function SignupWizard() {
       }
     }
 
-    if (step === 3) {
+    if (step === 4) {
       if (!noConditions && conditions.length === 0) {
         setLocalError(
           'Please select "None" if no conditions apply, or check all that apply.'
@@ -104,7 +148,7 @@ export function SignupWizard() {
   const handleNext = () => {
     clearError();
     if (validateStep()) {
-      setStep((s) => Math.min(s + 1, 3));
+      setStep((s) => Math.min(s + 1, TOTAL_STEPS));
     }
   };
 
@@ -133,6 +177,9 @@ export function SignupWizard() {
         healthProfile: {
           age: parseInt(age, 10),
           gender: gender.trim(),
+          height: parseFloat(height),
+          weight: parseFloat(weight),
+          activityLevel: activityLevel as ActivityLevel,
           fitnessGoals: fitnessGoal as FitnessGoal,
           medicalConditions: conditions,
         },
@@ -162,7 +209,7 @@ export function SignupWizard() {
     >
       <StepIndicator
         currentStep={step}
-        totalSteps={3}
+        totalSteps={TOTAL_STEPS}
         labels={STEP_LABELS}
       />
 
@@ -175,7 +222,8 @@ export function SignupWizard() {
         </div>
       )}
 
-      <form onSubmit={step === 3 ? handleSubmit : (e) => e.preventDefault()}>
+      <form onSubmit={step === TOTAL_STEPS ? handleSubmit : (e) => e.preventDefault()}>
+        {/* ── Step 1: Account ── */}
         {step === 1 && (
           <div className="space-y-4">
             <div>
@@ -209,36 +257,120 @@ export function SignupWizard() {
               <label htmlFor="signup-password" className="mb-1.5 block text-sm font-medium">
                 Password
               </label>
-              <input
-                id="signup-password"
-                type="password"
-                required
-                minLength={8}
-                autoComplete="new-password"
-                className="input-field"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
+              <div className="relative">
+                <input
+                  id="signup-password"
+                  type={showPassword ? "text" : "password"}
+                  required
+                  minLength={8}
+                  autoComplete="new-password"
+                  className="input-field pr-10"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                >
+                  {showPassword ? <EyeSlashIcon /> : <EyeIcon />}
+                </button>
+              </div>
             </div>
             <div>
               <label htmlFor="confirm-password" className="mb-1.5 block text-sm font-medium">
                 Confirm password
               </label>
-              <input
-                id="confirm-password"
-                type="password"
-                required
-                minLength={8}
-                autoComplete="new-password"
-                className="input-field"
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-              />
+              <div className="relative">
+                <input
+                  id="confirm-password"
+                  type={showConfirm ? "text" : "password"}
+                  required
+                  minLength={8}
+                  autoComplete="new-password"
+                  className="input-field pr-10"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowConfirm(!showConfirm)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition"
+                  aria-label={showConfirm ? "Hide password" : "Show password"}
+                >
+                  {showConfirm ? <EyeSlashIcon /> : <EyeIcon />}
+                </button>
+              </div>
             </div>
           </div>
         )}
 
+        {/* ── Step 2: Body & Activity ── */}
         {step === 2 && (
+          <div className="space-y-4">
+            <p className="text-sm text-ink-muted">
+              We use your body measurements and activity level to calculate your
+              daily calorie and macro targets using the Mifflin-St Jeor equation.
+            </p>
+            <div>
+              <label htmlFor="height" className="mb-1.5 block text-sm font-medium">
+                Height (cm)
+              </label>
+              <input
+                id="height"
+                type="number"
+                min={50}
+                max={300}
+                step="0.1"
+                required
+                placeholder="e.g. 175"
+                className="input-field"
+                value={height}
+                onChange={(e) => setHeight(e.target.value)}
+              />
+            </div>
+            <div>
+              <label htmlFor="weight" className="mb-1.5 block text-sm font-medium">
+                Weight (kg)
+              </label>
+              <input
+                id="weight"
+                type="number"
+                min={20}
+                max={500}
+                step="0.1"
+                required
+                placeholder="e.g. 70"
+                className="input-field"
+                value={weight}
+                onChange={(e) => setWeight(e.target.value)}
+              />
+            </div>
+            <div>
+              <label htmlFor="activity-level" className="mb-1.5 block text-sm font-medium">
+                Activity level
+              </label>
+              <select
+                id="activity-level"
+                required
+                className="input-field"
+                value={activityLevel}
+                onChange={(e) => setActivityLevel(e.target.value as ActivityLevel)}
+              >
+                <option value="">Select activity level</option>
+                {ACTIVITY_LEVELS.map((al) => (
+                  <option key={al.value} value={al.value}>
+                    {al.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+        )}
+
+        {/* ── Step 3: Goals ── */}
+        {step === 3 && (
           <div className="space-y-4">
             <div>
               <label htmlFor="age" className="mb-1.5 block text-sm font-medium">
@@ -295,7 +427,8 @@ export function SignupWizard() {
           </div>
         )}
 
-        {step === 3 && (
+        {/* ── Step 4: Health Conditions ── */}
+        {step === 4 && (
           <div>
             <p className="mb-4 text-sm text-ink-muted">
               Select any conditions that apply, or choose None if you have no
@@ -349,7 +482,7 @@ export function SignupWizard() {
               Back
             </button>
           )}
-          {step < 3 ? (
+          {step < TOTAL_STEPS ? (
             <button
               type="button"
               onClick={handleNext}

@@ -8,12 +8,13 @@ import {
   type ReactNode,
 } from "react";
 import { api, ApiClientError } from "../api/client";
-import type { HealthProfile, User } from "../types";
+import type { HealthProfile, TdeeGoals, User } from "../types";
 
 const TOKEN_KEY = "gym_gyni_token";
 
 interface AuthContextValue {
   user: User | null;
+  tdeeGoals: TdeeGoals | null;
   token: string | null;
   isLoading: boolean;
   isAuthenticated: boolean;
@@ -27,6 +28,11 @@ interface AuthContextValue {
   logout: () => void;
   refreshProfile: () => Promise<void>;
   updateHealthProfile: (profile: Partial<HealthProfile>) => Promise<void>;
+  updateProfileData: (payload: {
+    name?: string;
+    profilePicture?: string;
+    healthProfile?: Partial<HealthProfile>;
+  }) => Promise<void>;
   error: string | null;
   clearError: () => void;
 }
@@ -40,6 +46,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [tdeeGoals, setTdeeGoals] = useState<TdeeGoals | null>(null);
 
   const clearError = useCallback(() => setError(null), []);
 
@@ -59,8 +66,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const refreshProfile = useCallback(async () => {
     if (!token) return;
     try {
-      const { user: profileUser } = await api.getProfile(token);
-      setUser(profileUser);
+      const data = await api.getProfile(token);
+      setUser(data.user);
+      setTdeeGoals(data.tdeeGoals ?? null);
     } catch (err) {
       if (err instanceof ApiClientError && err.statusCode === 401) {
         logout();
@@ -142,9 +150,33 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [token, clearError]
   );
 
+  const updateProfileData = useCallback(
+    async (payload: {
+      name?: string;
+      profilePicture?: string;
+      healthProfile?: Partial<HealthProfile>;
+    }) => {
+      if (!token) return;
+      clearError();
+      try {
+        const { user: updated } = await api.updateProfile(token, payload);
+        setUser(updated);
+      } catch (err) {
+        const message =
+          err instanceof ApiClientError
+            ? err.message
+            : "Failed to update profile.";
+        setError(message);
+        throw err;
+      }
+    },
+    [token, clearError]
+  );
+
   const value = useMemo(
     () => ({
       user,
+      tdeeGoals,
       token,
       isLoading,
       isAuthenticated: !!token && !!user,
@@ -153,11 +185,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       logout,
       refreshProfile,
       updateHealthProfile,
+      updateProfileData,
       error,
       clearError,
     }),
     [
       user,
+      tdeeGoals,
       token,
       isLoading,
       login,
@@ -165,6 +199,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       logout,
       refreshProfile,
       updateHealthProfile,
+      updateProfileData,
       error,
       clearError,
     ]

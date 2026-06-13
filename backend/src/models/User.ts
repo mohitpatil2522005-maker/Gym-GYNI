@@ -15,9 +15,18 @@ export const MEDICAL_CONDITIONS = [
 export type FitnessGoal = (typeof FITNESS_GOALS)[number];
 export type MedicalCondition = (typeof MEDICAL_CONDITIONS)[number];
 
+export type ActivityLevel =
+  | "sedentary"
+  | "lightly_active"
+  | "moderately_active"
+  | "very_active";
+
 export interface IHealthProfile {
   age?: number;
   gender?: string;
+  height?: number;        // cm
+  weight?: number;        // kg
+  activityLevel?: ActivityLevel;
   fitnessGoals?: FitnessGoal;
   medicalConditions: MedicalCondition[];
   startWeight?: number;
@@ -28,6 +37,7 @@ export interface IUser extends Document {
   name: string;
   email: string;
   password: string;
+  profilePicture?: string;
   healthProfile: IHealthProfile;
   streakCount: number;
   lastLogDate?: Date;
@@ -35,10 +45,20 @@ export interface IUser extends Document {
   updatedAt: Date;
 }
 
+const ACTIVITY_LEVELS = [
+  "sedentary",
+  "lightly_active",
+  "moderately_active",
+  "very_active",
+] as const;
+
 const healthProfileSchema = new Schema<IHealthProfile>(
   {
     age: { type: Number, min: 13, max: 120 },
     gender: { type: String, trim: true },
+    height: { type: Number, min: 50, max: 300 },   // cm
+    weight: { type: Number, min: 20, max: 500 },   // kg
+    activityLevel: { type: String, enum: ACTIVITY_LEVELS },
     fitnessGoals: {
       type: String,
       enum: FITNESS_GOALS,
@@ -75,6 +95,9 @@ const userSchema = new Schema<IUser>(
       required: [true, "Password is required"],
       minlength: 8,
       select: false,
+    },
+    profilePicture: {
+      type: String,
     },
     healthProfile: {
       type: healthProfileSchema,

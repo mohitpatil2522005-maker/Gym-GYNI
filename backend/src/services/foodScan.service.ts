@@ -135,31 +135,40 @@ foodName, description, calories, protein, carbs, fat, fiber, servingSize, health
 
 Estimate macros for a typical serving visible in the image. Be practical and conservative.`;
 
+  const model = process.env.OPENAI_MODEL || "gpt-4o-mini";
+  const requestBody: any = {
+    model,
+    response_format: { type: "json_object" },
+    messages: [
+      {
+        role: "user",
+        content: [
+          { type: "text", text: prompt },
+          {
+            type: "image_url",
+            image_url: {
+              url: `data:${mimeType};base64,${imageBase64}`,
+            },
+          },
+        ],
+      },
+    ],
+  };
+
+  // Newer models (o1, o3, gpt-5, etc.) require max_completion_tokens instead of max_tokens
+  if (model.startsWith("o") || model.includes("gpt-5")) {
+    requestBody.max_completion_tokens = 800;
+  } else {
+    requestBody.max_tokens = 800;
+  }
+
   const response = await fetch("https://api.openai.com/v1/chat/completions", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${apiKey}`,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({
-      model: process.env.OPENAI_MODEL || "gpt-4o-mini",
-      max_tokens: 800,
-      response_format: { type: "json_object" },
-      messages: [
-        {
-          role: "user",
-          content: [
-            { type: "text", text: prompt },
-            {
-              type: "image_url",
-              image_url: {
-                url: `data:${mimeType};base64,${imageBase64}`,
-              },
-            },
-          ],
-        },
-      ],
-    }),
+    body: JSON.stringify(requestBody),
   });
 
   if (!response.ok) {
@@ -204,10 +213,11 @@ export const analyzeFoodImage = async (
     try {
       return await analyzeWithOpenAI(imageBase64, mimeType, profile);
     } catch (err) {
-      if (err instanceof AppError) throw err;
-      console.error("OpenAI scan failed, falling back to demo:", err);
+      // Gracefully handle OpenAI errors (like insufficient_quota) and fall back
+      console.error("OpenAI scan failed (Quota/API Error), falling back to demo mode.");
     }
   }
 
   return demoAnalysis(profile);
 };
+

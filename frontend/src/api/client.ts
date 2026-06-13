@@ -88,11 +88,11 @@ export const api = {
     }),
 
   getProfile: (token: string) =>
-    request<{ success: boolean; user: User }>("/api/user/profile", {}, token),
+    request<{ success: boolean; user: User; tdeeGoals: import("../types").TdeeGoals | null }>("/api/user/profile", {}, token),
 
   updateProfile: (
     token: string,
-    payload: { name?: string; healthProfile?: Partial<HealthProfile> }
+    payload: { name?: string; profilePicture?: string; healthProfile?: Partial<HealthProfile> }
   ) =>
     request<{ success: boolean; message: string; user: User }>(
       "/api/user/profile",
