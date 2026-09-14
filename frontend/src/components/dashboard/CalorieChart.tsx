@@ -10,14 +10,14 @@ export function CalorieChart({ caloriesConsumed, goal }: { caloriesConsumed: num
   return (
     <div className="flex items-center justify-between py-2 mb-4">
       <div className="flex flex-col">
-        <span className="text-4xl font-extrabold text-gray-900 tracking-tight">{left}</span>
-        <span className="text-sm text-gray-500 font-medium mt-1">Calories left</span>
+        <span className="text-4xl font-extrabold text-ink tracking-tight">{left}</span>
+        <span className="text-sm text-ink-muted font-medium mt-1">Calories left</span>
       </div>
       <div className="relative w-24 h-24">
         <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
-          <circle cx="50" cy="50" r="40" fill="none" stroke="#f3f4f6" strokeWidth="8" />
+          <circle cx="50" cy="50" r="40" fill="none" stroke="var(--color-surface-border)" strokeWidth="8" />
           <circle 
-            cx="50" cy="50" r="40" fill="none" stroke="#111827" strokeWidth="8" strokeLinecap="round"
+            cx="50" cy="50" r="40" fill="none" stroke="var(--color-accent)" strokeWidth="8" strokeLinecap="round"
             strokeDasharray={circumference}
             strokeDashoffset={strokeDashoffset}
             className="transition-all duration-1000 ease-out"

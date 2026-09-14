@@ -121,30 +121,30 @@ export function CustomFoodPage({ onCreated }: { onCreated?: () => void }) {
   return (
     <div className="mx-auto max-w-2xl">
       <div className="mb-6">
-        <h2 className="text-2xl font-bold text-gray-900">Add Custom Food</h2>
-        <p className="text-sm text-gray-500 mt-1">
+        <h2 className="text-2xl font-bold text-ink">Add Custom Food</h2>
+        <p className="text-sm text-ink-muted mt-1">
           Create a custom ingredient or food item when scanning or search fails.
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-6 bg-white p-6 rounded-3xl shadow-sm border border-gray-100">
+      <form onSubmit={handleSubmit} className="space-y-6 bg-input p-6 rounded-3xl shadow-sm border border-surface-border">
         {error && <p className="text-sm text-red-600">{error}</p>}
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="sm:col-span-2">
-            <label className="block text-sm font-medium text-gray-700 mb-1">Food Name</label>
+            <label className="block text-sm font-medium text-ink mb-1">Food Name</label>
             <input
               required
               type="text"
               value={foodName}
               onChange={(e) => setFoodName(e.target.value)}
-              className="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full rounded-xl border border-input-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
               placeholder="e.g. Homemade Chicken Curry"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Quantity</label>
+            <label className="block text-sm font-medium text-ink mb-1">Quantity</label>
             <input
               required
               type="number"
@@ -152,16 +152,16 @@ export function CustomFoodPage({ onCreated }: { onCreated?: () => void }) {
               step="any"
               value={quantity}
               onChange={(e) => setQuantity(Number(e.target.value))}
-              className="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full rounded-xl border border-input-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Unit</label>
+            <label className="block text-sm font-medium text-ink mb-1">Unit</label>
             <select
               value={unit}
               onChange={(e) => setUnit(e.target.value)}
-              className="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full rounded-xl border border-input-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               <option value="g">Grams (g)</option>
               <option value="ml">Milliliters (ml)</option>
@@ -172,7 +172,7 @@ export function CustomFoodPage({ onCreated }: { onCreated?: () => void }) {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Calories (kcal)</label>
+            <label className="block text-sm font-medium text-ink mb-1">Calories (kcal)</label>
             <input
               required
               type="number"
@@ -180,12 +180,12 @@ export function CustomFoodPage({ onCreated }: { onCreated?: () => void }) {
               step="any"
               value={calories}
               onChange={(e) => setCalories(Number(e.target.value))}
-              className="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full rounded-xl border border-input-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Protein (g)</label>
+            <label className="block text-sm font-medium text-ink mb-1">Protein (g)</label>
             <input
               required
               type="number"
@@ -193,12 +193,12 @@ export function CustomFoodPage({ onCreated }: { onCreated?: () => void }) {
               step="any"
               value={protein}
               onChange={(e) => setProtein(Number(e.target.value))}
-              className="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full rounded-xl border border-input-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Carbs (g)</label>
+            <label className="block text-sm font-medium text-ink mb-1">Carbs (g)</label>
             <input
               required
               type="number"
@@ -206,12 +206,12 @@ export function CustomFoodPage({ onCreated }: { onCreated?: () => void }) {
               step="any"
               value={carbs}
               onChange={(e) => setCarbs(Number(e.target.value))}
-              className="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full rounded-xl border border-input-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Fat (g)</label>
+            <label className="block text-sm font-medium text-ink mb-1">Fat (g)</label>
             <input
               required
               type="number"
@@ -219,43 +219,43 @@ export function CustomFoodPage({ onCreated }: { onCreated?: () => void }) {
               step="any"
               value={fat}
               onChange={(e) => setFat(Number(e.target.value))}
-              className="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full rounded-xl border border-input-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Fiber (g)</label>
+            <label className="block text-sm font-medium text-ink mb-1">Fiber (g)</label>
             <input
               type="number"
               min="0"
               step="any"
               value={fiber}
               onChange={(e) => setFiber(Number(e.target.value))}
-              className="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full rounded-xl border border-input-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Sugar (g)</label>
+            <label className="block text-sm font-medium text-ink mb-1">Sugar (g)</label>
             <input
               type="number"
               min="0"
               step="any"
               value={sugar}
               onChange={(e) => setSugar(Number(e.target.value))}
-              className="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full rounded-xl border border-input-border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
         </div>
 
         {/* Ingredients Section */}
-        <div className="border-t border-gray-100 pt-6">
+        <div className="border-t border-surface-border pt-6">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-medium text-gray-900">Custom Ingredients (Optional)</h3>
+            <h3 className="text-lg font-medium text-ink">Custom Ingredients (Optional)</h3>
             <button
               type="button"
               onClick={() => setShowIngredientForm(!showIngredientForm)}
-              className="text-sm text-blue-600 font-medium hover:text-blue-700"
+              className="text-sm text-primary font-medium hover:text-blue-700"
             >
               + Add Ingredient
             </button>
@@ -264,12 +264,12 @@ export function CustomFoodPage({ onCreated }: { onCreated?: () => void }) {
           {ingredients.length > 0 && (
             <ul className="space-y-3 mb-4">
               {ingredients.map((ing, idx) => (
-                <li key={idx} className="flex justify-between items-center bg-gray-50 p-3 rounded-xl border border-gray-100 text-sm">
+                <li key={idx} className="flex justify-between items-center bg-surface p-3 rounded-xl border border-surface-border text-sm">
                   <div>
-                    <span className="font-medium text-gray-900">{ing.name}</span>
-                    <span className="text-gray-500 ml-2">({ing.quantity}{ing.unit})</span>
+                    <span className="font-medium text-ink">{ing.name}</span>
+                    <span className="text-ink-muted ml-2">({ing.quantity}{ing.unit})</span>
                   </div>
-                  <div className="text-gray-600">
+                  <div className="text-ink-muted">
                     {ing.calories}kcal • {ing.protein}g P • {ing.carbs}g C • {ing.fat}g F
                   </div>
                 </li>
@@ -287,7 +287,7 @@ export function CustomFoodPage({ onCreated }: { onCreated?: () => void }) {
                     type="text"
                     value={ingName}
                     onChange={(e) => setIngName(e.target.value)}
-                    className="w-full rounded-lg border border-blue-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                    className="w-full rounded-lg border border-blue-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-input"
                     placeholder="e.g. Olive Oil"
                   />
                 </div>
@@ -297,7 +297,7 @@ export function CustomFoodPage({ onCreated }: { onCreated?: () => void }) {
                     type="number" min="0" step="any"
                     value={ingQuantity}
                     onChange={(e) => setIngQuantity(Number(e.target.value))}
-                    className="w-full rounded-lg border border-blue-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                    className="w-full rounded-lg border border-blue-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-input"
                   />
                 </div>
                 <div>
@@ -305,7 +305,7 @@ export function CustomFoodPage({ onCreated }: { onCreated?: () => void }) {
                   <select
                     value={ingUnit}
                     onChange={(e) => setIngUnit(e.target.value)}
-                    className="w-full rounded-lg border border-blue-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                    className="w-full rounded-lg border border-blue-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-input"
                   >
                     <option value="g">Grams (g)</option>
                     <option value="ml">Milliliters (ml)</option>
@@ -320,7 +320,7 @@ export function CustomFoodPage({ onCreated }: { onCreated?: () => void }) {
                     type="number" min="0" step="any"
                     value={ingCalories}
                     onChange={(e) => setIngCalories(Number(e.target.value))}
-                    className="w-full rounded-lg border border-blue-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                    className="w-full rounded-lg border border-blue-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-input"
                   />
                 </div>
                 <div>
@@ -329,7 +329,7 @@ export function CustomFoodPage({ onCreated }: { onCreated?: () => void }) {
                     type="number" min="0" step="any"
                     value={ingProtein}
                     onChange={(e) => setIngProtein(Number(e.target.value))}
-                    className="w-full rounded-lg border border-blue-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                    className="w-full rounded-lg border border-blue-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-input"
                   />
                 </div>
                 <div>
@@ -338,7 +338,7 @@ export function CustomFoodPage({ onCreated }: { onCreated?: () => void }) {
                     type="number" min="0" step="any"
                     value={ingCarbs}
                     onChange={(e) => setIngCarbs(Number(e.target.value))}
-                    className="w-full rounded-lg border border-blue-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                    className="w-full rounded-lg border border-blue-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-input"
                   />
                 </div>
                 <div>
@@ -347,7 +347,7 @@ export function CustomFoodPage({ onCreated }: { onCreated?: () => void }) {
                     type="number" min="0" step="any"
                     value={ingFat}
                     onChange={(e) => setIngFat(Number(e.target.value))}
-                    className="w-full rounded-lg border border-blue-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                    className="w-full rounded-lg border border-blue-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-input"
                   />
                 </div>
                 <div>
@@ -356,7 +356,7 @@ export function CustomFoodPage({ onCreated }: { onCreated?: () => void }) {
                     type="number" min="0" step="any"
                     value={ingFiber}
                     onChange={(e) => setIngFiber(Number(e.target.value))}
-                    className="w-full rounded-lg border border-blue-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                    className="w-full rounded-lg border border-blue-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-input"
                   />
                 </div>
                 <div>
@@ -365,7 +365,7 @@ export function CustomFoodPage({ onCreated }: { onCreated?: () => void }) {
                     type="number" min="0" step="any"
                     value={ingSugar}
                     onChange={(e) => setIngSugar(Number(e.target.value))}
-                    className="w-full rounded-lg border border-blue-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                    className="w-full rounded-lg border border-blue-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-input"
                   />
                 </div>
               </div>
@@ -386,7 +386,7 @@ export function CustomFoodPage({ onCreated }: { onCreated?: () => void }) {
           <button
             type="button"
             onClick={() => navigate(-1)}
-            className="px-4 py-2 rounded-xl border border-gray-300 text-sm text-gray-700 hover:bg-gray-50"
+            className="px-4 py-2 rounded-xl border border-input-border text-sm text-ink hover:bg-surface-muted"
           >
             Cancel
           </button>

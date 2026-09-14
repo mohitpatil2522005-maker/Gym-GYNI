@@ -79,10 +79,10 @@ export function ProgressPage() {
   return (
     <div className="space-y-6 pb-24 pt-4">
       <header>
-        <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Progress</h1>
+        <h1 className="text-2xl font-bold text-ink tracking-tight">Progress</h1>
       </header>
 
-      {loading && <p className="text-center text-gray-400 text-sm">Loading...</p>}
+      {loading && <p className="text-center text-ink-muted text-sm">Loading...</p>}
 
       {/* Gamification */}
       <section className="grid grid-cols-2 gap-4">
@@ -112,21 +112,21 @@ export function ProgressPage() {
 
         <div className="flex justify-between mb-4">
           <div>
-            <p className="text-xs text-gray-500 font-medium uppercase">Current</p>
-            <p className="text-2xl font-bold text-gray-900">{latestWeight ? `${latestWeight} kg` : '--'}</p>
+            <p className="text-xs text-ink-muted font-medium uppercase">Current</p>
+            <p className="text-2xl font-bold text-ink">{latestWeight ? `${latestWeight} kg` : '--'}</p>
           </div>
           <div className="text-center">
-            <p className="text-xs text-gray-500 font-medium uppercase">Start</p>
-            <p className="text-2xl font-bold text-gray-400">{startWeight ? `${startWeight} kg` : '--'}</p>
+            <p className="text-xs text-ink-muted font-medium uppercase">Start</p>
+            <p className="text-2xl font-bold text-ink-muted">{startWeight ? `${startWeight} kg` : '--'}</p>
           </div>
           <div className="text-right">
-            <p className="text-xs text-gray-500 font-medium uppercase">Goal</p>
-            <p className="text-2xl font-bold text-gray-900">{goalWeight ? `${goalWeight} kg` : '--'}</p>
+            <p className="text-xs text-ink-muted font-medium uppercase">Goal</p>
+            <p className="text-2xl font-bold text-ink">{goalWeight ? `${goalWeight} kg` : '--'}</p>
           </div>
         </div>
 
         {/* Dummy Chart Area */}
-        <div className="h-32 w-full bg-gray-50 rounded-xl flex items-end p-2 gap-1 mb-4">
+        <div className="h-32 w-full bg-surface rounded-xl flex items-end p-2 gap-1 mb-4">
           {weightLogs.length > 0 ? weightLogs.map((log, _idx) => {
             // Very simple proportional height
             const maxW = Math.max(...weightLogs.map(l => l.weight), goalWeight || 100);
@@ -135,7 +135,7 @@ export function ProgressPage() {
               <div key={log._id} className="w-full bg-blue-500 rounded-t-sm opacity-80" style={{ height: `${heightPct}%` }} title={`${log.weight} kg on ${new Date(log.date).toLocaleDateString()}`}></div>
             );
           }) : (
-            <div className="w-full h-full flex items-center justify-center text-gray-400 text-sm">No weight logs yet</div>
+            <div className="w-full h-full flex items-center justify-center text-ink-muted text-sm">No weight logs yet</div>
           )}
         </div>
       </section>
@@ -152,10 +152,10 @@ export function ProgressPage() {
 
               return (
                 <div key={dateStr} className="flex flex-col items-center flex-1">
-                  <div className="w-full bg-gray-100 rounded-lg flex items-end h-32">
+                  <div className="w-full bg-surface-muted rounded-lg flex items-end h-32">
                     <div className="w-full bg-blue-500 rounded-lg transition-all" style={{ height: `${heightPct}%` }}></div>
                   </div>
-                  <span className="text-[10px] text-gray-500 mt-2">{dayLabel}</span>
+                  <span className="text-[10px] text-ink-muted mt-2">{dayLabel}</span>
                 </div>
               );
             })}
@@ -174,7 +174,7 @@ export function ProgressPage() {
             <span className="text-xs font-bold text-ink-muted uppercase tracking-wider">Upload</span>
           </div>
           {weightLogs.filter(l => l.photoUrl).map(log => (
-            <div key={log._id} className="flex-shrink-0 w-32 h-40 rounded-2xl overflow-hidden relative shadow-sm border border-gray-100">
+            <div key={log._id} className="flex-shrink-0 w-32 h-40 rounded-2xl overflow-hidden relative shadow-sm border border-surface-border">
               <img src={log.photoUrl} alt="Progress" className="w-full h-full object-cover" />
               <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/60 to-transparent p-2 text-white text-[10px] font-medium">
                 {new Date(log.date).toLocaleDateString()}
@@ -187,27 +187,27 @@ export function ProgressPage() {
       {/* Add Weight Modal */}
       {showAddWeight && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-3xl shadow-sm border border-gray-100 max-w-sm w-full p-6">
-            <h2 className="text-lg font-bold text-gray-900 mb-4">Log Weight & Photo</h2>
+          <div className="bg-input rounded-3xl shadow-sm border border-surface-border max-w-sm w-full p-6">
+            <h2 className="text-lg font-bold text-ink mb-4">Log Weight & Photo</h2>
             
-            <label className="block text-sm font-medium text-gray-700 mb-1">Weight (kg)</label>
+            <label className="block text-sm font-medium text-ink mb-1">Weight (kg)</label>
             <input 
               type="number" 
               value={newWeight}
               onChange={(e) => setNewWeight(e.target.value)}
-              className="w-full border border-gray-300 rounded-xl px-4 py-3 mb-4 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+              className="w-full border border-input-border bg-input rounded-xl px-4 py-3 mb-4 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition"
               placeholder="e.g. 75"
             />
 
-            <label className="block text-sm font-medium text-gray-700 mb-1">Progress Photo (Optional)</label>
+            <label className="block text-sm font-medium text-ink mb-1">Progress Photo (Optional)</label>
             <div 
               onClick={() => fileInputRef.current?.click()}
-              className="w-full h-32 border-2 border-dashed border-gray-300 rounded-xl mb-6 flex items-center justify-center cursor-pointer hover:bg-gray-50 overflow-hidden relative"
+              className="w-full h-32 border-2 border-dashed border-input-border rounded-xl mb-6 flex items-center justify-center cursor-pointer hover:bg-surface-muted overflow-hidden relative"
             >
               {previewUrl ? (
                 <img src={previewUrl} alt="Preview" className="w-full h-full object-cover" />
               ) : (
-                <span className="text-gray-500 text-sm">Tap to select image</span>
+                <span className="text-ink-muted text-sm">Tap to select image</span>
               )}
               <input 
                 type="file" 
@@ -221,14 +221,14 @@ export function ProgressPage() {
             <div className="flex gap-3">
               <button 
                 onClick={() => { setShowAddWeight(false); setPreviewUrl(""); setNewWeight(""); }}
-                className="flex-1 py-3 text-sm font-semibold text-gray-700 bg-gray-100 rounded-xl hover:bg-gray-200 transition"
+                className="flex-1 py-3 text-sm font-semibold text-ink bg-surface-muted rounded-xl hover:bg-surface transition"
               >
                 Cancel
               </button>
               <button 
                 onClick={handleSaveWeight}
                 disabled={!newWeight}
-                className="flex-1 py-3 text-sm font-semibold text-white bg-blue-600 rounded-xl hover:bg-blue-700 disabled:opacity-50 transition"
+                className="flex-1 py-3 text-sm font-semibold text-white bg-primary rounded-xl hover:bg-primary-hover disabled:opacity-50 transition"
               >
                 Save
               </button>

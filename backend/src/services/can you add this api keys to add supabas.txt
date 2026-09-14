@@ -1,0 +1,1 @@
+can you add this api keys to add supabase as backend and auth,storege. project id: "syalwrhpdvdtmcnvsnlp"  and supabase api key: "sb_publishable_KfdCzFMZsTVUWkNTdbjNXg_VWvnFShE"

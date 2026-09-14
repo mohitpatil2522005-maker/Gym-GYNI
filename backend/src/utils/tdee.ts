@@ -22,11 +22,11 @@ const ACTIVITY_MULTIPLIERS: Record<ActivityLevel, number> = {
  */
 function calculateBMR(
   weightKg: number,
-  heightCm: number,
+  height: number,
   age: number,
   gender: string
 ): number {
-  const base = 10 * weightKg + 6.25 * heightCm - 5 * age;
+  const base = 10 * weightKg + 6.25 * height - 5 * age;
 
   const g = gender.toLowerCase();
   if (g === "male") return base + 5;

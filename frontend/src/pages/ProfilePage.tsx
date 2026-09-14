@@ -2,6 +2,21 @@ import { useRef, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 
+function formatHeight(height?: number) {
+  if (!height) return "--";
+
+  const totalInches = height / 2.54;
+  const feet = Math.floor(totalInches / 12);
+  let inches = Math.round(totalInches - feet * 12);
+
+  // Handle rounding that pushes inches to 12
+  if (inches === 12) {
+    return `${feet + 1} ft 0 in`;
+  }
+
+  return `${feet} ft ${inches} in`;
+}
+
 export function ProfilePage() {
   const { user, logout, updateProfileData } = useAuth();
   const navigate = useNavigate();
@@ -59,7 +74,7 @@ export function ProfilePage() {
       {/* Header Profile Section */}
       <section className="flex flex-col items-center pt-6 pb-2">
         <div className="relative mb-4">
-          <div className="w-24 h-24 bg-primary/10 rounded-full flex items-center justify-center border-4 border-white dark:border-surface shadow-soft overflow-hidden">
+          <div className="w-24 h-24 bg-primary/10 rounded-full flex items-center justify-center border-4 border-surface dark:border-surface-border shadow-soft overflow-hidden">
             {user.profilePicture ? (
               <img
                 src={user.profilePicture}
@@ -78,7 +93,7 @@ export function ProfilePage() {
           <button
             onClick={() => fileInputRef.current?.click()}
             disabled={isUploading}
-            className="absolute bottom-0 right-0 w-8 h-8 bg-white dark:bg-surface rounded-full shadow-sm border border-surface-border flex items-center justify-center text-xs hover:bg-surface transition-colors cursor-pointer z-10"
+            className="absolute bottom-0 right-0 w-8 h-8 bg-input dark:bg-surface rounded-full shadow-sm border border-surface-border flex items-center justify-center text-xs hover:bg-surface-muted transition-colors cursor-pointer z-10"
           >
             ✏️
           </button>
@@ -156,7 +171,7 @@ export function ProfilePage() {
               Height
             </span>
             <span className="text-2xl font-black text-ink">
-              {healthProfile?.height ? `${healthProfile.height} cm` : "--"}
+              {formatHeight(healthProfile?.height)}
             </span>
           </div>
           <div className="bg-surface rounded-2xl p-4">
@@ -232,7 +247,7 @@ export function ProfilePage() {
       <section className="pt-6 pb-8">
         <button
           onClick={handleLogout}
-          className="w-full py-4 rounded-2xl bg-red-50 text-red-600 font-bold hover:bg-red-100 transition-colors active:scale-[0.98] dark:bg-red-950/30 dark:hover:bg-red-900/40"
+          className="w-full py-4 rounded-2xl bg-danger-bg text-danger font-bold hover:bg-danger-bg/80 transition-colors active:scale-[0.98] dark:bg-danger-bg dark:hover:bg-danger-bg/80"
         >
           Sign Out
         </button>

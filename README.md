@@ -1,6 +1,6 @@
 # Gym GYNI — AI Food Scanner (MERN)
 
-Monorepo for an AI-powered food scanner app aimed at gym beginners. This foundation includes user authentication, health profile onboarding, and a minimalist dashboard with a placeholder for the future scanner.
+MYNK for an AI-powered food scanner app aimed at gym beginners. This foundation includes user authentication, health profile onboarding, and a minimalist dashboard with a placeholder for the future scanner.
 
 ## Project structure
 

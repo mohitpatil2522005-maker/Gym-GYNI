@@ -45,7 +45,8 @@ export function SignupWizard() {
   const [showConfirm, setShowConfirm] = useState(false);
 
   /* Step 2 — Body & Activity */
-  const [height, setHeight] = useState("");
+  const [heightFeet, setHeightFeet] = useState("");
+  const [heightInches, setHeightInches] = useState("");
   const [weight, setWeight] = useState("");
   const [activityLevel, setActivityLevel] = useState<ActivityLevel | "">("");
 
@@ -101,10 +102,22 @@ export function SignupWizard() {
     }
 
     if (step === 2) {
-      const h = parseFloat(height);
+      const feet = Number(heightFeet);
+      const inches = Number(heightInches);
+      const totalInches = feet * 12 + inches;
       const w = parseFloat(weight);
-      if (!height || isNaN(h) || h < 50 || h > 300) {
-        setLocalError("Please enter a valid height (50–300 cm).");
+
+      if (
+        !heightFeet ||
+        !heightInches ||
+        !Number.isFinite(feet) ||
+        !Number.isFinite(inches) ||
+        inches < 0 ||
+        inches > 11 ||
+        totalInches < 20 ||
+        totalInches > 118
+      ) {
+        setLocalError("Please enter a valid height (1 ft 8 in–9 ft 10 in).");
         return false;
       }
       if (!weight || isNaN(w) || w < 20 || w > 500) {
@@ -177,7 +190,7 @@ export function SignupWizard() {
         healthProfile: {
           age: parseInt(age, 10),
           gender: gender.trim(),
-          height: parseFloat(height),
+          height: (Number(heightFeet) * 12 + Number(heightInches)) * 2.54,
           weight: parseFloat(weight),
           activityLevel: activityLevel as ActivityLevel,
           fitnessGoals: fitnessGoal as FitnessGoal,
@@ -216,7 +229,7 @@ export function SignupWizard() {
       {displayError && (
         <div
           role="alert"
-          className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          className="mb-4 rounded-lg border border-danger-border bg-danger-bg px-4 py-3 text-sm text-danger"
         >
           {displayError}
         </div>
@@ -271,7 +284,7 @@ export function SignupWizard() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted hover:text-ink transition"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? <EyeSlashIcon /> : <EyeIcon />}
@@ -296,7 +309,7 @@ export function SignupWizard() {
                 <button
                   type="button"
                   onClick={() => setShowConfirm(!showConfirm)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted hover:text-ink transition"
                   aria-label={showConfirm ? "Hide password" : "Show password"}
                 >
                   {showConfirm ? <EyeSlashIcon /> : <EyeIcon />}
@@ -314,21 +327,48 @@ export function SignupWizard() {
               daily calorie and macro targets using the Mifflin-St Jeor equation.
             </p>
             <div>
-              <label htmlFor="height" className="mb-1.5 block text-sm font-medium">
-                Height (cm)
-              </label>
-              <input
-                id="height"
-                type="number"
-                min={50}
-                max={300}
-                step="0.1"
-                required
-                placeholder="e.g. 175"
-                className="input-field"
-                value={height}
-                onChange={(e) => setHeight(e.target.value)}
-              />
+              <span className="mb-1.5 block text-sm font-medium">
+                Height
+              </span>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label htmlFor="height-feet" className="mb-1.5 block text-xs font-medium text-ink-muted">
+                    Feet
+                  </label>
+                  <input
+                    id="height-feet"
+                    type="number"
+                    min={1}
+                    max={9}
+                    step="1"
+                    required
+                    placeholder="5"
+                    className="input-field"
+                    value={heightFeet}
+                    onChange={(e) => setHeightFeet(e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label htmlFor="height-inches" className="mb-1.5 block text-xs font-medium text-ink-muted">
+                    Inches
+                  </label>
+                  <input
+                    id="height-inches"
+                    type="number"
+                    min={0}
+                    max={11}
+                    step="1"
+                    required
+                    placeholder="9"
+                    className="input-field"
+                    value={heightInches}
+                    onChange={(e) => setHeightInches(e.target.value)}
+                  />
+                </div>
+              </div>
+              <p className="mt-1.5 text-xs text-ink-muted">
+                Valid range: 1 ft 8 in–9 ft 10 in.
+              </p>
             </div>
             <div>
               <label htmlFor="weight" className="mb-1.5 block text-sm font-medium">

@@ -24,7 +24,7 @@ export function StepIndicator({
                   className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-medium ${
                     isActive || isComplete
                       ? "bg-accent text-white"
-                      : "border border-surface-border bg-white text-ink-muted"
+                      : "border border-surface-border bg-input text-ink-muted"
                   }`}
                 >
                   {isComplete ? "✓" : step}

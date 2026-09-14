@@ -49,7 +49,7 @@ export function LoginPage() {
         {error && (
           <div
             role="alert"
-            className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+            className="rounded-lg border border-danger-border bg-danger-bg px-4 py-3 text-sm text-danger"
           >
             {error}
           </div>
@@ -88,7 +88,7 @@ export function LoginPage() {
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted hover:text-ink transition"
               aria-label={showPassword ? "Hide password" : "Show password"}
             >
               {showPassword ? (

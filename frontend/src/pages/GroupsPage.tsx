@@ -43,7 +43,7 @@ export function GroupsPage() {
   };
 
   if (loading) {
-    return <div className="p-6 text-center text-gray-500">Loading groups...</div>;
+    return <div className="p-6 text-center text-ink-muted">Loading groups...</div>;
   }
 
   return (
@@ -90,8 +90,8 @@ export function GroupsPage() {
         })}
 
         {groups.length === 0 && (
-          <div className="text-center p-8 bg-gray-50 rounded-3xl border border-dashed border-gray-200">
-            <p className="text-gray-500">No groups available right now.</p>
+          <div className="text-center p-8 bg-surface rounded-3xl border border-dashed border-surface-border">
+            <p className="text-ink-muted">No groups available right now.</p>
           </div>
         )}
       </section>

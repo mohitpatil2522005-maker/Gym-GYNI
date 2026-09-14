@@ -9,6 +9,7 @@ const toPublic = (user: InstanceType<typeof User>): PublicUser => ({
   id: user._id.toString(),
   name: user.name,
   email: user.email,
+  profilePicture: user.profilePicture,
   healthProfile: user.healthProfile,
   createdAt: user.createdAt,
   updatedAt: user.updatedAt,
@@ -54,6 +55,10 @@ export const mongooseUserRepository: UserRepository = {
 
     if (updates.name !== undefined) {
       user.name = updates.name;
+    }
+
+    if (updates.profilePicture !== undefined) {
+      user.profilePicture = updates.profilePicture;
     }
 
     if (updates.healthProfile) {

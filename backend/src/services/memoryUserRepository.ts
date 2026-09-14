@@ -17,6 +17,7 @@ const toPublic = (user: MemoryUser): PublicUser => ({
   id: user.id,
   name: user.name,
   email: user.email,
+  profilePicture: user.profilePicture,
   healthProfile: user.healthProfile,
   createdAt: user.createdAt,
   updatedAt: user.updatedAt,
@@ -78,6 +79,10 @@ export const memoryUserRepository: UserRepository = {
 
     if (updates.name !== undefined) {
       user.name = updates.name.trim();
+    }
+
+    if (updates.profilePicture !== undefined) {
+      user.profilePicture = updates.profilePicture;
     }
 
     if (updates.healthProfile) {

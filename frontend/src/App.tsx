@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { ProtectedRoute } from "./components/auth/ProtectedRoute";
 import { DashboardLayout } from "./components/layout/DashboardLayout";
@@ -33,7 +34,40 @@ function AppRoutes() {
   );
 }
 
+function syncThemeWithPreference() {
+  const savedTheme = localStorage.getItem("theme"); // "dark" | "light" | null
+
+  if (savedTheme === "dark") {
+    document.documentElement.classList.add("dark");
+    return;
+  }
+
+  if (savedTheme === "light") {
+    document.documentElement.classList.remove("dark");
+    return;
+  }
+
+  // No saved theme: follow system preference
+  const prefersDark =
+    window.matchMedia &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+  if (prefersDark) document.documentElement.classList.add("dark");
+  else document.documentElement.classList.remove("dark");
+}
+
 export default function App() {
+  useEffect(() => {
+    syncThemeWithPreference();
+
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === "theme") syncThemeWithPreference();
+    };
+
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
+
   return (
     <BrowserRouter>
       <AuthProvider>

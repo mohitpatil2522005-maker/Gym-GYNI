@@ -9,23 +9,44 @@ export default {
       },
       colors: {
         surface: {
-          DEFAULT: "#f8f9fa",
-          muted: "#f1f3f5",
-          border: "#e9ecef",
+          DEFAULT: "var(--color-surface)",
+          muted: "var(--color-surface-muted)",
+          border: "var(--color-surface-border)",
+        },
+        input: {
+          DEFAULT: "var(--color-input)",
+          border: "var(--color-input-border)",
         },
         ink: {
-          DEFAULT: "#212529",
-          muted: "#868e96",
+          DEFAULT: "var(--color-ink)",
+          muted: "var(--color-ink-muted)",
+          subtle: "var(--color-ink-subtle)",
         },
         accent: {
-          DEFAULT: "#000000",
-          hover: "#343a40",
-          light: "#e9ecef",
+          DEFAULT: "var(--color-accent)",
+          hover: "var(--color-accent-hover)",
+          light: "var(--color-accent-light)",
         },
         primary: {
-          DEFAULT: "#339af0",
-          hover: "#228be6",
-          light: "#e7f5ff",
+          DEFAULT: "var(--color-primary)",
+          hover: "var(--color-primary-hover)",
+          light: "var(--color-primary-light)",
+          foreground: "#ffffff",
+        },
+        danger: {
+          DEFAULT: "var(--color-danger)",
+          bg: "var(--color-danger-bg)",
+          border: "var(--color-danger-border)",
+        },
+        warning: {
+          DEFAULT: "var(--color-warning)",
+          bg: "var(--color-warning-bg)",
+          border: "var(--color-warning-border)",
+        },
+        success: {
+          DEFAULT: "var(--color-success)",
+          bg: "var(--color-success-bg)",
+          border: "var(--color-success-border)",
         },
       },
       boxShadow: {

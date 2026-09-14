@@ -2,37 +2,117 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1f3f5;
+  --color-surface-border: #e9ecef;
+  --color-input: #ffffff;
+  --color-input-border: #d9dee3;
+  --color-ink: #212529;
+  --color-ink-muted: #868e96;
+  --color-ink-subtle: #adb5bd;
+  --color-accent: #000000;
+  --color-accent-hover: #343a40;
+  --color-accent-light: #e9ecef;
+  --color-primary: #339af0;
+  --color-primary-hover: #228be6;
+  --color-primary-light: #e7f5ff;
+  --color-danger: #e03131;
+  --color-danger-bg: #fff1f3;
+  --color-danger-border: #ffc9c9;
+  --color-warning: #f08c00;
+  --color-warning-bg: #fff9db;
+  --color-warning-border: #ffec99;
+  --color-success: #2f9e44;
+  --color-success-bg: #ebfbee;
+  --color-success-border: #d3f9d8;
+}
+
+html.dark {
+  --color-surface: #111827;
+  --color-surface-muted: #1f2937;
+  --color-surface-border: #374151;
+  --color-input: #1f2937;
+  --color-input-border: #374151;
+  --color-ink: #f8fafc;
+  --color-ink-muted: #cbd5e1;
+  --color-ink-subtle: #94a3b8;
+  --color-accent: #339af0;
+  --color-accent-hover: #60a5fa;
+  --color-accent-light: #0c4a6e;
+  --color-primary: #60a5fa;
+  --color-primary-hover: #93c5fd;
+  --color-primary-light: #0c4a6e;
+  --color-danger: #fb7185;
+  --color-danger-bg: #450a0a;
+  --color-danger-border: #7f1d1d;
+  --color-warning: #fbbf24;
+  --color-warning-bg: #451a03;
+  --color-warning-border: #78350f;
+  --color-success: #4ade80;
+  --color-success-bg: #052e16;
+  --color-success-border: #14532d;
+  color-scheme: dark;
+}
+
 @layer base {
   body {
-    @apply bg-surface text-ink antialiased;
-    -webkit-font-smoothing: antialiased;
+    @apply bg-[var(--color-surface)] text-[var(--color-ink)] antialiased;
+   -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-  
+
   ::selection {
-    background-color: theme('colors.primary.DEFAULT');
+    background-color: var(--color-primary);
     color: white;
   }
 }
 
 @layer components {
   .input-field {
-    @apply w-full rounded-2xl border border-surface-border bg-white px-5 py-3.5 text-sm font-medium text-ink placeholder:text-ink-muted/50 transition-all duration-200 focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/10 shadow-sm;
+    @apply w-full rounded-2xl border border-[var(--color-input-border)] bg-[var(--color-input)] px-5 py-3.5 text-sm font-medium text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)] placeholder:opacity-70 transition-all duration-200 focus:border-[var(--color-primary)] focus:outline-none focus:ring-4 focus:ring-[var(--color-primary)] focus:ring-opacity-10 shadow-sm;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-2xl bg-accent px-6 py-3.5 text-sm font-bold text-white transition-all duration-200 hover:bg-accent-hover hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center rounded-2xl bg-[var(--color-accent)] px-6 py-3.5 text-sm font-bold text-white transition-all duration-200 hover:bg-[var(--color-accent-hover)] hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center rounded-2xl border-2 border-surface-border bg-white px-6 py-3 text-sm font-bold text-ink transition-all duration-200 hover:bg-surface-muted hover:border-ink/10 active:bg-surface disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center rounded-2xl border-2 border-[var(--color-surface-border)] bg-[var(--color-input)] px-6 py-3 text-sm font-bold text-[var(--color-ink)] transition-all duration-200 hover:bg-[var(--color-surface-muted)] hover:border-[var(--color-ink)] hover:border-opacity-10 active:bg-[var(--color-surface)] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply rounded-xl px-3 py-2 text-sm font-bold text-[var(--color-ink-muted)] transition-colors hover:bg-[var(--color-surface-muted)] hover:text-[var(--color-ink)];
   }
 
   .card {
-    @apply rounded-[2rem] border border-white/40 bg-white p-6 shadow-soft transition-all duration-300;
+    @apply rounded-[2rem] border border-[var(--color-surface-border)] bg-[var(--color-input)] p-6 shadow-soft transition-all duration-300;
   }
-  
+
   .glass-panel {
-    @apply bg-white/70 backdrop-blur-xl border border-white/50 shadow-glass;
+    @apply bg-[var(--color-input)]/80 backdrop-blur-xl border border-[var(--color-surface-border)] shadow-glass;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-2xl bg-[var(--color-accent)] px-6 py-3.5 text-sm font-bold text-white transition-all duration-200 hover:bg-[var(--color-accent-hover)] hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-2xl border-2 border-[var(--color-surface-border)] bg-[var(--color-input)] px-6 py-3 text-sm font-bold text-[var(--color-ink)] transition-all duration-200 hover:bg-[var(--color-surface-muted)] hover:border-[var(--color-ink)] hover:border-opacity-10 active:bg-[var(--color-surface)] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply rounded-xl px-3 py-2 text-sm font-bold text-[var(--color-ink-muted)] transition-colors hover:bg-[var(--color-surface-muted)] hover:text-[var(--color-ink)];
+  }
+
+  .card {
+    @apply rounded-[2rem] border border-[var(--color-surface-border)] bg-[var(--color-input)] p-6 shadow-soft transition-all duration-300;
+  }
+
+  .glass-panel {
+    background: color-mix(in srgb, var(--color-input) 80%, transparent);
+    backdrop-filter: blur(24px);
+    border: 1px solid var(--color-surface-border);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.04);
   }
 }

@@ -34,7 +34,7 @@ export function DashboardLayout() {
               {user?.name?.split(" ")[0]}
             </span>
             <Avatar 
-              src={user?.healthProfile?.avatarUrl} 
+              src={user?.profilePicture} 
               alt={user?.name} 
               initials={getInitials(user?.name)}
               size="sm"

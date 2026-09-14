@@ -95,14 +95,14 @@ export function DashboardPage() {
       <section className="flex flex-col space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-gray-900">
+            <h1 className="text-2xl font-bold tracking-tight text-ink">
               Hello, {user?.name?.split(" ")[0]}
             </h1>
-            <p className="text-sm text-gray-500 mt-1">Track your daily nutrition</p>
+            <p className="text-sm text-ink-muted mt-1">Track your daily nutrition</p>
           </div>
-          <div className="flex items-center gap-2 bg-orange-50 px-3 py-1.5 rounded-full shadow-sm border border-orange-100">
+          <div className="flex items-center gap-2 bg-orange-50 dark:bg-orange-950/30 px-3 py-1.5 rounded-full shadow-sm border border-orange-100 dark:border-orange-900">
             <span className="text-lg">🔥</span>
-            <span className="font-bold text-orange-600">{user?.streakCount || 0}</span>
+            <span className="font-bold text-orange-600 dark:text-orange-400">{user?.streakCount || 0}</span>
           </div>
         </div>
         
@@ -115,11 +115,11 @@ export function DashboardPage() {
                 key={idx}
                 onClick={() => setSelectedDate(date)}
                 className={`flex flex-col items-center justify-center w-12 h-16 rounded-2xl transition ${
-                  isSelected ? "bg-gray-900 text-white shadow-md" : "text-gray-500 hover:bg-gray-100"
+                  isSelected ? "bg-accent text-white shadow-md" : "text-ink-muted hover:bg-surface-muted"
                 }`}
               >
                 <span className="text-xs font-medium mb-1">{days[date.getDay()]}</span>
-                <span className={`text-lg font-bold ${isSelected ? "text-white" : "text-gray-900"}`}>
+                <span className={`text-lg font-bold ${isSelected ? "text-white" : "text-ink"}`}>
                   {String(date.getDate()).padStart(2, '0')}
                 </span>
               </button>
@@ -149,19 +149,19 @@ export function DashboardPage() {
         </div>
         
         {loadingLogs ? (
-          <p className="text-sm text-gray-500">Loading...</p>
+          <p className="text-sm text-ink-muted">Loading...</p>
         ) : logs.length === 0 ? (
           <div className="text-center py-8">
-            <p className="text-gray-500">No meals logged today.</p>
-            <p className="text-sm text-gray-400 mt-1">Scan a food to get started!</p>
+            <p className="text-ink-muted">No meals logged today.</p>
+            <p className="text-sm text-ink-muted/70 mt-1">Scan a food to get started!</p>
           </div>
         ) : (
           <div className="space-y-4">
             {logs.map((log) => (
-              <div key={log._id} className="flex items-center justify-between p-3 rounded-xl bg-gray-50 hover:bg-gray-100 transition">
+              <div key={log._id} className="flex items-center justify-between p-3 rounded-xl bg-surface border border-surface-border hover:bg-surface-muted transition">
                 <div className="flex items-center gap-4">
                   {log.imageUrl ? (
-                    <img src={log.imageUrl} alt={log.foodName} className="w-12 h-12 rounded-full object-cover shadow-sm border border-gray-100" />
+                    <img src={log.imageUrl} alt={log.foodName} className="w-12 h-12 rounded-full object-cover shadow-sm border border-surface-border" />
                   ) : (
                     <div className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-white shadow-sm ${
                       log.healthScore >= 8 ? 'bg-green-500' : log.healthScore >= 5 ? 'bg-yellow-500' : 'bg-red-500'
@@ -170,13 +170,13 @@ export function DashboardPage() {
                     </div>
                   )}
                   <div>
-                    <h4 className="font-medium text-gray-900 capitalize">{log.foodName}</h4>
-                    <p className="text-xs text-gray-500">{log.protein}g P • {log.carbs}g C • {log.fat}g F</p>
+                    <h4 className="font-medium text-ink capitalize">{log.foodName}</h4>
+                    <p className="text-xs text-ink-muted">{log.protein}g P • {log.carbs}g C • {log.fat}g F</p>
                   </div>
                 </div>
                 <div className="text-right">
-                  <span className="font-bold text-gray-900">{log.calories}</span>
-                  <span className="text-xs text-gray-500 ml-1">kcal</span>
+                  <span className="font-bold text-ink">{log.calories}</span>
+                  <span className="text-xs text-ink-muted ml-1">kcal</span>
                 </div>
               </div>
             ))}
@@ -193,7 +193,7 @@ export function DashboardPage() {
 
       {showCustomFood && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-3xl shadow-sm border border-gray-100 max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6">
+          <div className="bg-input rounded-3xl shadow-sm border border-surface-border max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6">
             <CustomFoodPage onCreated={() => {
               setShowCustomFood(false);
               fetchLogs();
@@ -201,7 +201,7 @@ export function DashboardPage() {
             <button
               type="button"
               onClick={() => setShowCustomFood(false)}
-              className="mt-4 w-full rounded-xl border border-gray-300 py-2 text-sm text-gray-700 hover:bg-gray-50"
+              className="mt-4 w-full rounded-xl border border-surface-border py-2 text-sm text-ink hover:bg-surface-muted"
             >
               Close
             </button>
@@ -211,15 +211,15 @@ export function DashboardPage() {
 
       {showAiScanner && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-3xl shadow-sm border border-gray-100 max-w-md w-full max-h-[90vh] overflow-y-auto p-6">
-            <h2 className="mb-4 text-lg font-semibold text-gray-800">AI Food Scanner</h2>
+          <div className="bg-input rounded-3xl shadow-sm border border-surface-border max-w-md w-full max-h-[90vh] overflow-y-auto p-6">
+            <h2 className="mb-4 text-lg font-semibold text-ink">AI Food Scanner</h2>
             <FoodScanner onScanSuccess={(data) => {
               logFood({ ...data, source: 'ai' }).then(() => {
                 fetchLogs();
                 setShowAiScanner(false);
               });
             }} />
-            <button onClick={() => setShowAiScanner(false)} className="mt-4 w-full rounded-xl border border-gray-300 py-2 text-sm text-gray-700 hover:bg-gray-50">Close</button>
+            <button onClick={() => setShowAiScanner(false)} className="mt-4 w-full rounded-xl border border-surface-border py-2 text-sm text-ink hover:bg-surface-muted">Close</button>
           </div>
         </div>
       )}
@@ -228,23 +228,23 @@ export function DashboardPage() {
       <div className="fixed bottom-24 right-6 flex flex-col items-end z-40">
         {showFabMenu && (
           <div className="flex flex-col items-end gap-3 mb-4">
-            <button onClick={() => { setShowAiScanner(true); setShowFabMenu(false); }} className="flex items-center gap-3 bg-white px-4 py-2 rounded-full shadow-lg border border-gray-100 hover:bg-gray-50 transition">
-              <span className="text-sm font-medium text-gray-700">AI Scan</span>
-              <div className="w-10 h-10 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-lg shadow-sm">📸</div>
+            <button onClick={() => { setShowAiScanner(true); setShowFabMenu(false); }} className="flex items-center gap-3 bg-input px-4 py-2 rounded-full shadow-lg border border-surface-border hover:bg-surface-muted transition">
+              <span className="text-sm font-medium text-ink">AI Scan</span>
+              <div className="w-10 h-10 bg-blue-100 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 rounded-full flex items-center justify-center text-lg shadow-sm">📸</div>
             </button>
-            <button onClick={() => { setShowBarcodeScanner(true); setShowFabMenu(false); }} className="flex items-center gap-3 bg-white px-4 py-2 rounded-full shadow-lg border border-gray-100 hover:bg-gray-50 transition">
-              <span className="text-sm font-medium text-gray-700">Barcode</span>
-              <div className="w-10 h-10 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-lg shadow-sm">🔍</div>
+            <button onClick={() => { setShowBarcodeScanner(true); setShowFabMenu(false); }} className="flex items-center gap-3 bg-input px-4 py-2 rounded-full shadow-lg border border-surface-border hover:bg-surface-muted transition">
+              <span className="text-sm font-medium text-ink">Barcode</span>
+              <div className="w-10 h-10 bg-green-100 text-green-700 dark:bg-green-950/40 dark:text-green-300 rounded-full flex items-center justify-center text-lg shadow-sm">🔍</div>
             </button>
-            <button onClick={() => { setShowCustomFood(true); setShowFabMenu(false); }} className="flex items-center gap-3 bg-white px-4 py-2 rounded-full shadow-lg border border-gray-100 hover:bg-gray-50 transition">
-              <span className="text-sm font-medium text-gray-700">Custom</span>
-              <div className="w-10 h-10 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center text-lg shadow-sm">🍎</div>
+            <button onClick={() => { setShowCustomFood(true); setShowFabMenu(false); }} className="flex items-center gap-3 bg-input px-4 py-2 rounded-full shadow-lg border border-surface-border hover:bg-surface-muted transition">
+              <span className="text-sm font-medium text-ink">Custom</span>
+              <div className="w-10 h-10 bg-orange-100 text-orange-700 dark:bg-orange-950/40 dark:text-orange-300 rounded-full flex items-center justify-center text-lg shadow-sm">🍎</div>
             </button>
           </div>
         )}
         <button 
           onClick={() => setShowFabMenu(!showFabMenu)}
-          className="w-14 h-14 bg-gray-900 text-white rounded-full flex items-center justify-center shadow-xl hover:bg-gray-800 transition text-2xl"
+          className="w-14 h-14 bg-accent text-white rounded-full flex items-center justify-center shadow-xl hover:bg-accent-hover transition text-2xl"
         >
           {showFabMenu ? "×" : "+"}
         </button>

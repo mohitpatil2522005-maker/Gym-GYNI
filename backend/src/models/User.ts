@@ -24,7 +24,7 @@ export type ActivityLevel =
 export interface IHealthProfile {
   age?: number;
   gender?: string;
-  height?: number;        // cm
+  height?: number;
   weight?: number;        // kg
   activityLevel?: ActivityLevel;
   fitnessGoals?: FitnessGoal;
@@ -56,7 +56,7 @@ const healthProfileSchema = new Schema<IHealthProfile>(
   {
     age: { type: Number, min: 13, max: 120 },
     gender: { type: String, trim: true },
-    height: { type: Number, min: 50, max: 300 },   // cm
+    height: { type: Number, min: 50, max: 300 },
     weight: { type: Number, min: 20, max: 500 },   // kg
     activityLevel: { type: String, enum: ACTIVITY_LEVELS },
     fitnessGoals: {

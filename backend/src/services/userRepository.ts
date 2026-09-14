@@ -7,6 +7,7 @@ export interface PublicUser {
   id: string;
   name: string;
   email: string;
+  profilePicture?: string;
   healthProfile: IHealthProfile;
   createdAt: Date;
   updatedAt?: Date;
@@ -28,7 +29,11 @@ export interface UserRepository {
   create(input: CreateUserInput): Promise<PublicUser>;
   updateProfile(
     id: string,
-    updates: { name?: string; healthProfile?: Partial<IHealthProfile> }
+    updates: {
+      name?: string;
+      profilePicture?: string;
+      healthProfile?: Partial<IHealthProfile>;
+    }
   ): Promise<PublicUser>;
 }
 

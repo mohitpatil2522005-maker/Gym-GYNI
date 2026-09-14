@@ -47,7 +47,7 @@ export async function uploadFile(
     data: {
       path: data.path,
       id: data.id,
-      fullPath: data.fullPath,
+      fullPath: data.path,
     },
   };
 }
@@ -110,6 +110,6 @@ export async function listFiles(
   return (data ?? []).map((file) => ({
     path: file.name,
     id: file.id ?? "",
-    fullPath: file.fullPath ?? file.name,
+    fullPath: file.name,
   }));
 }
